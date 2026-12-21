@@ -13,7 +13,7 @@ const CONFIG = {
   SHEET_NAME: 'Applicants',
   RESUME_FOLDER_ID: '1PG6o7-LL985QF29murtP9BvnzOGgKtSX',
   RECRUITER_EMAIL: 'harley.taylor@aweres.com.au',
-  CC_EMAIL: 'adelina@modishsocial.com',
+  CC_EMAIL: '',
   MAX_FILE_MB: 5,
   ALLOWED_SOURCES: ['messenger', 'facebook', 'instagram', 'linkedin', 'website', 'direct'],
   ALLOWED_FILE_TYPES: [
