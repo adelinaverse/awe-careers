@@ -9,6 +9,22 @@
   var startedAt = Date.now();
   var maxBytes = (cfg.MAX_FILE_MB || 5) * 1024 * 1024;
 
+  // Meta Pixel: PageView on load, Lead when an application is sent.
+  if (cfg.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', cfg.META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  function trackLead() {
+    if (window.fbq && cfg.META_PIXEL_ID) {
+      window.fbq('track', 'Lead', { content_name: 'AWE careers application', content_category: 'Recruitment' });
+    }
+  }
+
   // Where did they come from? Use links like /?src=messenger
   var params = new URLSearchParams(location.search);
   var src = (params.get('src') || params.get('utm_source') || 'direct').toLowerCase().slice(0, 30);
@@ -127,6 +143,7 @@
       return res.json();
     }).then(function (data) {
       if (!data || !data.ok) throw new Error((data && data.error) || 'Failed');
+      trackLead();
       showDone();
     }).catch(function () {
       setBusy(false);
